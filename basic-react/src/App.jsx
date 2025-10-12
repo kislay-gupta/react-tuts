@@ -21,22 +21,49 @@ function Navbar() {
   );
 }
 
-function App() {
-  const [count, setCount] = useState(10);
-  const [initialValue, setInitialValue] = useState("kislay");
-  let value = 0;
+const IncreaseBtn = ({ count, name, setCount }) => {
+  console.log("inside increase button");
+  console.log(count, "inside increase button");
+
   const updateCount = () => {
     setCount(count + 1);
-    value = value + 1;
-    console.log(value);
   };
+  return (
+    <button id="btn" onClick={updateCount}>
+      {name} {count}
+    </button>
+  );
+};
+
+const DecreaseBtn = (props) => {
+  const { count, name, setCount, initialValue } = props;
+  console.log(props, "inside decrease button");
+
+  const updateCount = () => {
+    setCount(count - 1);
+  };
+  return (
+    <button id="btn" onClick={updateCount}>
+      {name} {count}
+    </button>
+  );
+};
+
+function App() {
+  const [count, setCount] = useState(1);
+  const [initialValue, setInitialValue] = useState("kislay");
   return (
     <>
       <Navbar />
+      <IncreaseBtn count={count} name="increase" setCount={setCount} />
+      <DecreaseBtn
+        count={count}
+        name="decrease"
+        setCount={setCount}
+        initialValue={initialValue}
+      />
       <h1>Hello {initialValue}</h1>
-      <button id="btn" onClick={updateCount}>
-        click me {count}
-      </button>
+
       <Navbar />
     </>
   );
